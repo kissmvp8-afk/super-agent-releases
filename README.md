@@ -29,17 +29,20 @@ Super Agent 是一款桌面软件，写给不懂编程的人。你不需要会�
 
 | 系统 | 状态 | 下载 |
 | --- | --- | --- |
-| Windows 10 / 11（64 位） | 预览版 0.6.0 | [desktop-v0.6.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/desktop-v0.6.0) 里的 `SuperAgent-Setup-0.6.0.exe` |
-| macOS | 还没发布，正在测试 | — |
-| 安卓手机（Android 7 及以上） | 预览版 0.6.0 | [android-v0.6.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/android-v0.6.0) 里的 `SuperAgent-0.6.0.apk` |
+| Windows 10 / 11（64 位） | 1.0.0 | [desktop-v1.0.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/desktop-v1.0.0) 里的 `SuperAgent-Setup-1.0.0.exe` |
+| macOS（Apple 芯片，M1 及以后） | 1.0.0（第一版） | [desktop-v1.0.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/desktop-v1.0.0) 里的 `SuperAgent-1.0.0-mac-arm64.zip` |
+| 安卓手机（Android 7 及以上） | 1.0.0 | [android-v1.0.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/android-v1.0.0) 里的 `SuperAgent-1.0.0.apk` |
 
 手机版是电脑的遥控器：AI 在电脑上干活，手机用来提需求、看进度、做决定，所以电脑上要先装好 Super Agent。
 
 ### Windows 安装步骤
 
-1. 下载 `SuperAgent-Setup-0.6.0.exe`。
+1. 下载 `SuperAgent-Setup-1.0.0.exe`。
 2. 双击安装。**不需要管理员权限**，可以自己选安装位置，装好后桌面和开始菜单都有「Super Agent」。
-3. 安装包还没有数字签名，Windows 可能提示「Windows 已保护你的电脑」或「未知发布者」。确认是从本页下载的，点「更多信息」→「仍要运行」即可。
+3. 安装包没有数字签名（见下面「为什么会被拦」），Windows 会拦一下：
+   - 浏览器（Edge / Chrome）下载完提示「不常下载」或「可能有害」：点文件旁边的「…」→「保留」，Edge 还要再点「仍然保留」。
+   - 双击后出现蓝色的「Windows 已保护你的电脑」：点「更多信息」→「仍要运行」。
+   - 提示「未知发布者」、问要不要允许更改：点「是」。
 4. 第一次打开会有 30 秒引导：连上一家 AI、选一个项目文件夹、说出第一个需求。
 
 安装包自带 Python、Node.js 和 Git，**不用另外安装任何东西**，也不会改动你电脑上已有的版本。
@@ -47,17 +50,46 @@ Super Agent 是一款桌面软件，写给不懂编程的人。你不需要会�
 **想确认安装包没被改过（可选）**：在下载文件夹打开 PowerShell，运行
 
 ```powershell
-Get-FileHash .\SuperAgent-Setup-0.6.0.exe -Algorithm SHA256
+Get-FileHash .\SuperAgent-Setup-1.0.0.exe -Algorithm SHA256
 ```
 
-把结果和同一个版本里的 `SuperAgent-Setup-0.6.0.exe.sha256` 对一下，一样就没问题。
+把结果和同一个版本里的 `SuperAgent-Setup-1.0.0.exe.sha256` 对一下，一样就没问题。
+
+### Mac 安装步骤
+
+1. 下载 `SuperAgent-1.0.0-mac-arm64.zip`，双击解压，得到「Super Agent」。
+2. 把「Super Agent」拖进「应用程序」文件夹。
+3. 第一次打开时，Mac 会提示「无法验证开发者」或「Apple 无法检查其是否包含恶意软件」，点「完成」或「取消」先关掉提示，然后：
+   - 打开「系统设置」→「隐私与安全性」，往下翻到「已阻止打开 Super Agent」，点「仍要打开」，输入开机密码确认。
+   - 或者在 Finder 里按住 Control 点「Super Agent」→「打开」→ 再点「打开」（较早的 macOS 可以这样）。
+   - 还是打不开、或提示「已损坏」，打开「终端」粘贴下面这行回车，再双击打开：
+
+     ```bash
+     xattr -dr com.apple.quarantine "/Applications/Super Agent.app"
+     ```
+
+4. 只需要放行这一次，以后直接打开。
+
+Mac 版不像 Windows 版那样自带运行环境，需要电脑上有：
+
+- **Git**：在「终端」输入 `xcode-select --install`，按提示装 Apple 的命令行工具（已装过会提示已安装）。
+- **Python 3.10 或更新**：Mac 自带的 Python 太旧。装了 [Homebrew](https://brew.sh/zh-cn/) 的话在终端输入 `brew install python`；也可以到 [python.org](https://www.python.org/downloads/macos/) 下载安装。
+
+**想确认安装包没被改过（可选）**：在「终端」里运行 `shasum -a 256 ~/Downloads/SuperAgent-1.0.0-mac-arm64.zip`，和同一个版本里的 `.sha256` 文件对一下。
 
 ### 安卓手机安装步骤
 
-1. 在手机浏览器里打开 [android-v0.6.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/android-v0.6.0)，下载 `SuperAgent-0.6.0.apk`（不到 200 KB）。
-2. 点开下载好的文件安装。手机会提示「未知来源」或「不安全的应用」：这个 App 没有上架应用商店，是我们自己签名的。确认是从本页下载的，按提示允许这一次安装即可。
+1. 在手机浏览器里打开 [android-v1.0.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/android-v1.0.0)，下载 `SuperAgent-1.0.0.apk`（不到 200 KB）。
+2. 点开下载好的文件安装。这个 App 没有上架应用商店，手机会拦一下：
+   - 提示「出于安全考虑，已禁止安装未知来源的应用」：点「设置」，打开「允许来自此来源的应用」（给你下载用的浏览器开），返回再装。
+   - 小米、华为、OPPO、vivo 等可能再提示「风险应用」或要求「纯净模式」：选「继续安装」/「仍然安装」，必要时临时关掉纯净模式。
+   - Google Play 保护机制提示「未知应用」：点「更多详情」→「仍然安装」。
 3. 打开 App，在电脑上的 Super Agent 里点「用手机连接」，用 App 扫一下出现的二维码，就连上了。以后打开会直接进你的电脑。
 4. 手机和电脑要连同一个 Wi‑Fi；电脑上开了「在外面也能用」时，在哪儿都能连。
+
+### 为什么会被拦
+
+Windows 和 Mac 会给付费买了开发者证书的软件「签名」，没有签名的软件第一次打开都会被拦一下，这不代表软件有问题。Super Agent 目前没有购买证书，所以要你手动放行一次。请只从本页面下载；想更放心，可以按上面的方法核对 SHA-256。
 
 ### 你还需要
 
@@ -70,9 +102,9 @@ Get-FileHash .\SuperAgent-Setup-0.6.0.exe -Algorithm SHA256
 
 最新的写在最上面。每个版本都写清楚：新增了什么、改了什么、修了什么，以及要注意的地方。
 
-### 0.6.0 · 2026-12-05 · Windows 预览版
+### 1.0.0 · 2026-12-05 · Windows / macOS
 
-总管更会分活、更少打扰你：一句话里的几件事会自己分到对应楼层，等你拍板的事变成带推荐的卡片，层与层之间的事它们自己商量。
+第一个正式版，也是第一个 Mac 版。总管更会分活、更少打扰你：一句话里的几件事会自己分到对应楼层，等你拍板的事变成带推荐的卡片，层与层之间的事它们自己商量。
 
 **新增**
 
@@ -121,13 +153,13 @@ Get-FileHash .\SuperAgent-Setup-0.6.0.exe -Algorithm SHA256
 
 **注意**
 
-- 这是预览版：研究、论文、训练这些功能已在模拟环境里完整走通，还没有在真实模型和训练机上反复验证，遇到问题请告诉我们。
-- 安装包未签名，首次运行需要在 Windows 提示里点「仍要运行」。
+- 研究、论文、训练这些功能已在模拟环境里完整走通，还没有在真实模型和训练机上反复验证，建议先用小任务试，遇到问题请告诉我们。
+- 安装包没有签名，Windows 和 Mac 第一次打开都要手动放行一次，方法见上面的安装步骤。
 - 从这一版开始，软件能自己提醒新版本；从 0.5.1 升上来这一次，还需要回到本页手动下载安装。已有的项目和设置会保留。
 - DeepSeek 现在固定用速度快、价格低的 Flash 型号。
-- 目前只有 Windows 版；Mac 版还没发布。
+- Mac 版目前只有 Apple 芯片（M1 及以后）的版本，需要电脑上有 Python 3.10 以上和 Git。
 
-### 0.6.0 · 2026-12-05 · 安卓预览版
+### 1.0.0 · 2026-12-05 · 安卓
 
 **新增**
 
@@ -138,7 +170,8 @@ Get-FileHash .\SuperAgent-Setup-0.6.0.exe -Algorithm SHA256
 **注意**
 
 - 直接覆盖安装 0.5.0 即可，连接会保留。
-- 电脑上的 Super Agent 也要升级到 0.6.0，手机上的新功能才都能用。
+- 电脑上的 Super Agent 也要升级到 1.0.0，手机上的新功能才都能用。
+- iPhone 没有 App，用 Safari 打开电脑上「用手机连接」给的地址，再「添加到主屏幕」即可。
 
 ### 0.5.1 · 2026-11-27 · Windows 预览版
 
