@@ -29,15 +29,15 @@ Super Agent 是一款桌面软件，写给不懂编程的人。你不需要会�
 
 | 系统 | 状态 | 下载 |
 | --- | --- | --- |
-| Windows 10 / 11（64 位） | 1.0.0 | [desktop-v1.0.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/desktop-v1.0.0) 里的 `SuperAgent-Setup-1.0.0.exe` |
-| macOS（Apple 芯片，M1 及以后） | 1.0.0（第一版） | [desktop-v1.0.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/desktop-v1.0.0) 里的 `SuperAgent-1.0.0-mac-arm64.zip` |
-| 安卓手机（Android 7 及以上） | 1.0.0 | [android-v1.0.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/android-v1.0.0) 里的 `SuperAgent-1.0.0.apk` |
+| Windows 10 / 11（64 位） | 2.0.0 | [desktop-v2.0.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/desktop-v2.0.0) 里的 `SuperAgent-Setup-2.0.0.exe` |
+| macOS（Apple 芯片，M1 及以后） | 2.0.0 | [desktop-v2.0.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/desktop-v2.0.0) 里的 `SuperAgent-2.0.0-mac-arm64.zip` |
+| 安卓手机（Android 7 及以上） | 2.0.0 | [android-v2.0.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/android-v2.0.0) 里的 `SuperAgent-2.0.0.apk` |
 
 手机版是电脑的遥控器：AI 在电脑上干活，手机用来提需求、看进度、做决定，所以电脑上要先装好 Super Agent。
 
 ### Windows 安装步骤
 
-1. 下载 `SuperAgent-Setup-1.0.0.exe`。
+1. 下载 `SuperAgent-Setup-2.0.0.exe`。
 2. 双击安装。**不需要管理员权限**，可以自己选安装位置，装好后桌面和开始菜单都有「Super Agent」。
 3. 安装包没有数字签名（见下面「为什么会被拦」），Windows 会拦一下：
    - 浏览器（Edge / Chrome）下载完提示「不常下载」或「可能有害」：点文件旁边的「…」→「保留」，Edge 还要再点「仍然保留」。
@@ -50,14 +50,14 @@ Super Agent 是一款桌面软件，写给不懂编程的人。你不需要会�
 **想确认安装包没被改过（可选）**：在下载文件夹打开 PowerShell，运行
 
 ```powershell
-Get-FileHash .\SuperAgent-Setup-1.0.0.exe -Algorithm SHA256
+Get-FileHash .\SuperAgent-Setup-2.0.0.exe -Algorithm SHA256
 ```
 
-把结果和同一个版本里的 `SuperAgent-Setup-1.0.0.exe.sha256` 对一下，一样就没问题。
+把结果和同一个版本里的 `SuperAgent-Setup-2.0.0.exe.sha256` 对一下，一样就没问题。
 
 ### Mac 安装步骤
 
-1. 下载 `SuperAgent-1.0.0-mac-arm64.zip`，双击解压，得到「Super Agent」。
+1. 下载 `SuperAgent-2.0.0-mac-arm64.zip`，双击解压，得到「Super Agent」。
 2. 把「Super Agent」拖进「应用程序」文件夹。
 3. 第一次打开时，Mac 会提示「无法验证开发者」或「Apple 无法检查其是否包含恶意软件」，点「完成」或「取消」先关掉提示，然后：
    - 打开「系统设置」→「隐私与安全性」，往下翻到「已阻止打开 Super Agent」，点「仍要打开」，输入开机密码确认。
@@ -75,13 +75,13 @@ Mac 版不像 Windows 版那样自带运行环境，需要电脑上有：
 - **Git**：在「终端」输入 `xcode-select --install`，按提示装 Apple 的命令行工具（已装过会提示已安装）。
 - **Python 3.10 或更新**：Mac 自带的 Python 太旧。装了 [Homebrew](https://brew.sh/zh-cn/) 的话在终端输入 `brew install python`；也可以到 [python.org](https://www.python.org/downloads/macos/) 下载安装。
 
-**想确认安装包没被改过（可选）**：在「终端」里运行 `shasum -a 256 ~/Downloads/SuperAgent-1.0.0-mac-arm64.zip`，和同一个版本里的 `.sha256` 文件对一下。
+**想确认安装包没被改过（可选）**：在「终端」里运行 `shasum -a 256 ~/Downloads/SuperAgent-2.0.0-mac-arm64.zip`，和同一个版本里的 `.sha256` 文件对一下。
 
 ### 安卓手机安装步骤
 
-**以前装过 0.5.0 的手机，要先卸载旧的 Super Agent App 再装 1.0.0**（1.0.0 换了新签名，不能直接覆盖安装；卸载后重新扫一次电脑上的二维码就能连上，电脑上的项目和进度都不受影响）。
+**以前装过 0.5.0 的手机，要先卸载旧的 Super Agent App 再装新版**（1.0.0 起换了新签名，不能直接覆盖安装；卸载后重新扫一次电脑上的二维码就能连上，电脑上的项目和进度都不受影响）。
 
-1. 在手机浏览器里打开 [android-v1.0.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/android-v1.0.0)，下载 `SuperAgent-1.0.0.apk`（不到 400 KB）。
+1. 在手机浏览器里打开 [android-v2.0.0](https://github.com/kissmvp8-afk/super-agent-releases/releases/tag/android-v2.0.0)，下载 `SuperAgent-2.0.0.apk`（不到 400 KB）。
 2. 点开下载好的文件安装。这个 App 没有上架应用商店，手机会拦一下：
    - 提示「出于安全考虑，已禁止安装未知来源的应用」：点「设置」，打开「允许来自此来源的应用」（给你下载用的浏览器开），返回再装。
    - 小米、华为、OPPO、vivo 等可能再提示「风险应用」或要求「纯净模式」：选「继续安装」/「仍然安装」，必要时临时关掉纯净模式。
